@@ -1,7 +1,10 @@
 Introduction
 
+
 > name: Ha, sung-jun
+
 > age: 23
+
 > birth of date:2000.06.12
 
 ***
