@@ -36,11 +36,10 @@
 ***
 사용 script
 
-***
 
 
 library(sf)
-# change this to your file path!!!
+#change this to your file path!!!
 shape = st_read("C:/GIS/wk3/statistical-gis-boundaries-london/ESRI/London_Borough_Excluding_MHW.shp")
 
 summary(shape)
@@ -68,7 +67,7 @@ shape%>%
 library(tmap)
 
 tmap_mode("plot")
-# change the fill to your column name if different
+#change the fill to your column name if different
 
 shape %>%
   qtm(.,fill = "총합계")
