@@ -68,7 +68,7 @@ print(Ausoutline)
 Ausoutline <- Ausoutline %>%
   st_set_crs(., 4326)
 
-#or more concisely
+
 Ausoutline <- st_read(here("C:/GIS/gadm36_AUS_gpkg", "gadm36_AUS.gpkg"), 
                       layer='gadm36_AUS_0') %>% 
   st_set_crs(4326)
@@ -78,25 +78,25 @@ AusoutlinePROJECTED <- Ausoutline %>%
 
 print(AusoutlinePROJECTED)
 
-#From sf to sp
+
 AusoutlineSP <- Ausoutline %>%
   as(., "Spatial")
 
-#From sp to sf
+
 AusoutlineSF <- AusoutlineSP %>%
   st_as_sf()
 
 
 library(raster)
 jan<-raster(here("C:/GIS/wk2", "wc2.1_5m_tavg_01.tif"))
-# have a look at the raster layer jan
+
 jan
 
 plot(jan)
 
-# set the proj 4 to a new object
+
 newproj<-"+proj=moll +lon_0=0 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"
-# get the jan raster and give it the new proj4
+
 pr1 <- jan %>%
   projectRaster(., crs=newproj)
 plot(pr1)
@@ -105,7 +105,7 @@ pr1 <- pr1 %>%
   projectRaster(., crs="+init=epsg:4326")
 plot(pr1)
 
-# look in our folder, find the files that end with .tif and 
+
 library(fs)
 dir_info("C:/GIS/wk2") 
 
@@ -115,16 +115,16 @@ listfiles<-dir_info("C:/GIS/wk2") %>%
   dplyr::select(path)%>%
   pull()
 
-#have a look at the file names 
+
 listfiles
 
 worldclimtemp <- listfiles %>%
   stack()
 
-#have a look at the raster stack
+
 worldclimtemp
 
-# access the january layer
+
 worldclimtemp[[1]]
 
 month <- c("Jan", "Feb", "Mar", "Apr", "May", "Jun", 
@@ -141,9 +141,9 @@ lon <- c(153.03, 144.96, 115.86, 151.21, 122.23, 130.84, 149.10, 115.64, 145.77,
          138.6, 153.43, 149.13, 151.78, 150.89, 153.12)
 lat <- c(-27.47, -37.91, -31.95, -33.87, 17.96, -12.46, -33.28, -33.33, -16.92, 
          -34.93, -28, -35.28, -32.93, -34.42, -27.64)
-#Put all of this inforamtion into one list 
+
 samples <- data.frame(site, lon, lat, row.names="site")
-# Extract the data from the Rasterstack for all points 
+
 AUcitytemp<- raster::extract(worldclimtemp, samples)
 
 Aucitytemp2 <- AUcitytemp %>% 
@@ -152,7 +152,7 @@ Aucitytemp2 <- AUcitytemp %>%
 
 
 
-##이후 강경웅씨 참고
+
 Perthtemp <- Aucitytemp2 %>%
   filter(site=="Perth")
 
